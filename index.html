@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPro - Examination Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Exam<span>Pro</span></h2>
+            <p>EXAM MANAGEMENT</p>
+        </div>
+
+        <ul class="menu">
+            <li class="active" onclick="showPage('dashboard', this)">Dashboard</li>
+            <li onclick="showPage('exams', this)">Exam Scheduling</li>
+            <li onclick="showPage('subjects', this)">Subjects</li>
+            <li onclick="showPage('students', this)">Students</li>
+            <li onclick="showPage('halltickets', this)">Hall Tickets</li>
+            <li onclick="showPage('online', this)">Online Exam</li>
+            <li onclick="showPage('answers', this)">Answer Sheets</li>
+            <li onclick="showPage('results', this)">Results</li>
+            <li onclick="showPage('marksheet', this)">Marksheet</li>
+            <li onclick="showPage('reports', this)">Reports</li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <h4>Admin Panel</h4>
+            <p>Administrator</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <div>
+                <h3>Examination Portal</h3>
+                <p>Manage your examinations easily</p>
+            </div>
+
+            <div class="admin-info">
+                <span>Admin User</span>
+                <div class="profile">AD</div>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page active-page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Welcome back! Here is your examination overview.</p>
+                    </div>
+                    <button onclick="openForm('exam')">+ Create Exam</button>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <p>Total Students</p>
+                        <h2 id="studentCount">0</h2>
+                        <span>Registered students</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Examinations</p>
+                        <h2 id="examCount">0</h2>
+                        <span>All examinations</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Subjects</p>
+                        <h2 id="subjectCount">0</h2>
+                        <span>Available subjects</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Published Results</p>
+                        <h2 id="resultCount">0</h2>
+                        <span>Processed results</span>
+                    </div>
+
+                </div>
+
+                <div class="content-box">
+                    <div class="section-heading">
+                        <h2>Upcoming Examinations</h2>
+                        <button class="secondary-btn" onclick="showPage('exams')">View All</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exam Name</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardExamList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h2>Quick Actions</h2>
+
+                    <div class="quick-actions">
+                        <button onclick="openForm('exam')">Schedule Exam</button>
+                        <button onclick="openForm('subject')">Add Subject</button>
+                        <button onclick="openForm('student')">Add Student</button>
+                        <button onclick="showPage('halltickets')">Generate Hall Ticket</button>
+                        <button onclick="showPage('online')">Start Online Exam</button>
+                        <button onclick="showPage('results')">Manage Results</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Exams -->
+            <section id="exams" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Exam Scheduling</h1>
+                        <p>Create and manage examination schedules.</p>
+                    </div>
+                    <button onclick="openForm('exam')">+ Add Examination</button>
+                </div>
+
+                <div class="content-box">
+                    <div class="section-heading">
+                        <h2>Examination List</h2>
+                        <input type="text" id="examSearch" placeholder="Search examination..." oninput="displayExams()">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exam Name</th>
+                                    <th>Type</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="examTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Subjects -->
+            <section id="subjects" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Subject Management</h1>
+                        <p>Manage subjects and examination patterns.</p>
+                    </div>
+                    <button onclick="openForm('subject')">+ Add Subject</button>
+                </div>
+
+                <div class="content-box">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Subject Name</th>
+                                    <th>Subject Code</th>
+                                    <th>Credits</th>
+                                    <th>Department</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Students -->
+            <section id="students" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Student Management</h1>
+                        <p>Manage registered student information.</p>
+                    </div>
+                    <button onclick="openForm('student')">+ Add Student</button>
+                </div>
+
+                <div class="content-box">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Roll Number</th>
+                                    <th>Class</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Hall Tickets -->
+            <section id="halltickets" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Hall Ticket Generation</h1>
+                        <p>Generate examination hall tickets for students.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h2>Generate Hall Ticket</h2>
+
+                    <div class="form-row">
+                        <select id="ticketStudent"></select>
+                        <select id="ticketExam"></select>
+                        <button onclick="generateTicket()">Generate Ticket</button>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h2>Generated Hall Tickets</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Roll Number</th>
+                                    <th>Examination</th>
+                                    <th>Seat Number</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Online Exam -->
+            <section id="online" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Online Examination</h1>
+                        <p>Practice examination with a timer.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="section-heading">
+                        <h2>JavaScript Practice Test</h2>
+                        <div class="timer" id="timer">15:00</div>
+                    </div>
+
+                    <p>Answer all questions and submit your examination.</p>
+
+                    <div id="questionContainer"></div>
+
+                    <button onclick="submitOnlineExam()">Submit Examination</button>
+                    <button class="secondary-btn" onclick="startOnlineExam()">Restart Test</button>
+
+                    <h3 id="examScore"></h3>
+                </div>
+
+            </section>
+
+            <!-- Answer Sheets -->
+            <section id="answers" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Answer Sheet Management</h1>
+                        <p>View and manage student evaluation records.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h2>Answer Sheet Records</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Examination</th>
+                                    <th>Submitted Date</th>
+                                    <th>Evaluation Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="answerTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Results -->
+            <section id="results" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Result Processing</h1>
+                        <p>Enter marks and publish examination results.</p>
+                    </div>
+                    <button onclick="openForm('result')">+ Add Result</button>
+                </div>
+
+                <div class="content-box">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Roll Number</th>
+                                    <th>Examination</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Marksheet -->
+            <section id="marksheet" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Student Marksheet</h1>
+                        <p>View and print student examination marksheets.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="form-row">
+                        <select id="marksheetStudent"></select>
+                        <button onclick="showMarksheet()">View Marksheet</button>
+                    </div>
+                    <div id="marksheetOutput"></div>
+                </div>
+
+            </section>
+
+            <!-- Reports -->
+            <section id="reports" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Reports & Analytics</h1>
+                        <p>Examination performance and result summary.</p>
+                    </div>
+                    <button onclick="downloadReport()">Download CSV</button>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <p>Passed Students</p>
+                        <h2 id="passedCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Failed Students</p>
+                        <h2 id="failedCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Average Marks</p>
+                        <h2 id="averageMarks">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Pass Percentage</p>
+                        <h2 id="passPercentage">0%</h2>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h2>Performance Summary</h2>
+                    <div id="reportSummary"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            ExamPro Examination Management System | Built using HTML, CSS and JavaScript
+        </footer>
+
+    </div>
+
+    <!-- Form Modal -->
+    <div class="modal" id="formModal">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <h2 id="formTitle">Add Details</h2>
+                <button class="close-btn" onclick="closeForm()">×</button>
+            </div>
+            <form id="dataForm">
+                <div id="formFields"></div>
+                <button type="submit">Save Details</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
